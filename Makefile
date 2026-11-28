@@ -53,8 +53,14 @@ ARCHBUILD_LINKS = \
 	kde-unstable-x86_64-build \
 	gnome-unstable-x86_64-build \
 	pacbrew-x86_64-build \
+	pacbrew-x86_64_ps5-build \
+	pacbrew-x86_64_ps4-build \
 	pacbrew-testing-x86_64-build \
-	pacbrew-staging-x86_64-build
+	pacbrew-testing-x86_64_ps5-build \
+	pacbrew-testing-x86_64_ps4-build \
+	pacbrew-staging-x86_64-build \
+	pacbrew-staging-x86_64_ps5-build \
+	pacbrew-staging-x86_64_ps4-build
 
 COMPLETIONS = $(addprefix $(BUILDDIR)/,$(patsubst %.in,%,$(wildcard contrib/completion/*/*)))
 

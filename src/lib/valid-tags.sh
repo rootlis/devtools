@@ -6,6 +6,8 @@
 # shellcheck disable=2034
 DEVTOOLS_VALID_BINARY_ARCHES=(
 	x86_64
+	x86_64_ps4
+	x86_64_ps5
 )
 
 # shellcheck disable=2034
@@ -30,4 +32,10 @@ DEVTOOLS_VALID_TAGS=(
 	pacbrew-x86_64 pacbrew-any
 	pacbrew-staging-x86_64 pacbrew-staging-any
 	pacbrew-testing-x86_64 pacbrew-testing-any
+	pacbrew-x86_64_ps4 pacbrew-any
+	pacbrew-staging-x86_64_ps4 pacbrew-staging-any
+	pacbrew-testing-x86_64_ps4 pacbrew-testing-any
+	pacbrew-x86_64_ps5 pacbrew-any
+	pacbrew-staging-x86_64_ps5 pacbrew-staging-any
+	pacbrew-testing-x86_64_ps5 pacbrew-testing-any
 )
