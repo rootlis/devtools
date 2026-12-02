@@ -176,7 +176,7 @@ pkgctl_release() {
 		local pkgbase=$(get_from_srcinfo 'pkgbase')
 		local pkgver=$(get_from_srcinfo 'pkgver')
 		project_path=$(gitlab_project_convert_name "${pkgbase}")
-		IFS='|' read -r ood_issue_id upstream_version < <(curl --silent --fail --retry 3 --retry-delay 3 --compressed https://bumpbuddy.archlinux.org/data.json | jq --raw-output --arg pkgbase "${pkgbase}" '.[$pkgbase] | "\(.issue // "")|\(.upstream_version // "")"') || warning 'Failed to query bumpbuddy data'
+		IFS='|' read -r ood_issue_id upstream_version < <(curl --silent --fail --retry 3 --retry-delay 3 --compressed https://bumpbuddy.rootless.net/data.json | jq --raw-output --arg pkgbase "${pkgbase}" '.[$pkgbase] | "\(.issue // "")|\(.upstream_version // "")"') || warning 'Failed to query bumpbuddy data'
 
 		if [[ -n "${ood_issue_id}" ]] && [[ -n "${upstream_version}" ]]; then
 			if (( $(vercmp "${pkgver}" "${upstream_version}") >= 0 )); then

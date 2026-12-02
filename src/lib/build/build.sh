@@ -123,7 +123,7 @@ pkgctl_build() {
 	local EDIT=0
 	local REBUILD=0
 	local OFFLOAD=0
-	local OFFLOAD_HOST=build.archlinux.org
+	local OFFLOAD_HOST=build.rootless.net
 	local STAGING=0
 	local TESTING=0
 	local RELEASE=0

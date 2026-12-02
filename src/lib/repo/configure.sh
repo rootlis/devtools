@@ -90,7 +90,7 @@ is_packager_email_official() {
 	local packager_email=$1
 	if [[ -z ${packager_email} ]]; then
 		return 1
-	elif [[ $packager_email =~ .+@archlinux.org ]]; then
+	elif [[ $packager_email =~ .+@rootless.net ]]; then
 		return 0
 	fi
 	return 1

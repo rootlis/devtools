@@ -73,7 +73,7 @@ pkgctl_issue_create() {
 	local recover=0
 	local confidential=0
 
-	local issue_template_url="https://gitlab.archlinux.org/archlinux/packaging/templates/-/raw/master/.gitlab/issue_templates/Default.md"
+	local issue_template_url="https://gitlab.rootless.net/archlinux/packaging/templates/-/raw/master/.gitlab/issue_templates/Default.md"
 	local issue_template
 	local recovery_home=${XDG_DATA_HOME:-$HOME/.local/share}/devtools/recovery
 	local recovery_file
