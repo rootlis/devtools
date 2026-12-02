@@ -49,7 +49,7 @@ fi
 . ./PKGBUILD
 pkgbase=${pkgbase:-$pkgname}
 pkgver=$(get_full_version "$pkgbase")
-gittag=$(get_tag_from_pkgver "$pkgver")
+gittag=$pkgbase-$(get_tag_from_pkgver "$pkgver")
 
 # Check if releasing from a branch
 if ! branchname=$(git symbolic-ref --short HEAD); then
