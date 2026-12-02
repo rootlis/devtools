@@ -237,6 +237,33 @@ declare -a uploads
 declare -a commit_arches
 declare -a skip_arches
 
+# print_all_package_names implementation
+#declare -a arch_uploads
+#for _arch in "${arch[@]}"; do
+#	arch_uploads=()
+#
+#	for pkgfile in "$(PKGDEST= CARCH="$arch" IGNOREARCH=0 print_all_package_names)"; do
+#		shopt -s nullglob
+#		set -- {"$PWD","$PKGDEST"}/"$pkgfile"
+#		shopt -u nullglob
+#
+#		case "$#" in
+#			0) warning "Skipping %s: failed to locate package file" "$pkgfile" ;;
+#			1) in_array "$1" "${uploads[@]}" || uploads+=("$1"); continue ;;
+#			*) warning "Skipping %s: multiple package files found" "$pkgfile" ;;
+#		esac
+#
+#		skip_arches+=("$_arch")
+#		continue 2
+#	done
+#
+#	uploads+=("${arch_uploads[@]}")
+#done
+
+# Why not use print_all_package_names?
+# 1. we need to search PKGDEST & PWD
+# 2. debug pkgfiles should be searched for unconditionally
+# 3. we check for more exensions than PKGEXT
 for _arch in "${arch[@]}"; do
 	if [[ -n $commit_arch && ${_arch} != "$commit_arch" ]]; then
 		skip_arches+=("$_arch")
