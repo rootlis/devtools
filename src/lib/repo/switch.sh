@@ -116,7 +116,7 @@ pkgctl_repo_switch() {
 		fi
 
 		pkgbase=$(basename "${realpath}")
-		if ! git -C "${path}" checkout "${GIT_CHECKOUT_OPTIONS[@]}" "$pkgbase-${GIT_REF}"; then
+		if ! git -C "${path}" checkout "${GIT_CHECKOUT_OPTIONS[@]}" "${pkgbase}/${GIT_REF}"; then
 			die "Failed to switch ${pkgbase} to version ${VERSION}"
 		fi
 		msg "Successfully switched ${pkgbase} to version ${VERSION}"

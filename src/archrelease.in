@@ -49,7 +49,7 @@ fi
 . ./PKGBUILD
 pkgbase=${pkgbase:-$pkgname}
 pkgver=$(get_full_version "$pkgbase")
-gittag=$pkgbase-$(get_tag_from_pkgver "$pkgver")
+gittag=$(get_tag_from_pkgver "$pkgver")
 
 # Check if releasing from a branch
 if ! branchname=$(git symbolic-ref --short HEAD); then
@@ -79,9 +79,9 @@ fi
 
 # If the tag exists we check if it's properly signed and that it
 # matches the working directory PKGBUILD.
-if git tag --verify "$gittag" &> /dev/null; then
+if git tag --verify "$pkgbase/$gittag" &> /dev/null; then
 	cwd_checksum=$(sha256sum PKGBUILD|cut -d' ' -f1)
-	tag_checksum=$(git show "${gittag}:PKGBUILD" | sha256sum |cut -d' ' -f1)
+	tag_checksum=$(git show "${pkgbase}/${gittag}:./PKGBUILD" | sha256sum |cut -d' ' -f1)
 	if [[ "$cwd_checksum" != "$tag_checksum" ]]; then
 		die "tagged PKGBUILD is not the same as the working dir PKGBUILD"
 	fi
@@ -90,5 +90,5 @@ if git tag --verify "$gittag" &> /dev/null; then
 fi
 
 msg "Releasing package"
-git tag --sign --message="Package release ${pkgver}" "$gittag" || abort
+git tag --sign --message="Package release ${pkgbase} ${pkgver}" "$pkgbase/$gittag" || abort
 git push --tags --set-upstream origin main || abort
