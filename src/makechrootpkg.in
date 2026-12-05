@@ -402,15 +402,18 @@ nspawn_build_args=(
 	"${bindmounts_tmpfs[@]}"
 )
 
+echo "arch:" $CARCH
 {
 	read -r -d $'\n' pkgbase
 	mapfile -t pkgnames
 } < <(sudo -u "$makepkg_user" bash -c '
-	source PKGBUILD
 	MAKEPKG_LIBRARY=${MAKEPKG_LIBRARY:-/usr/share/makepkg}
 	source "$MAKEPKG_LIBRARY/util/pkgbuild.sh"
+	source PKGBUILD
+
 	echo ${pkgbase:-$pkgname}
 	for p in "${pkgname[@]}"; do
+		printf "pkgname: %s / CARCH: %s\n" $p $CARCH >&2
 		# Check if pkgname is relevant for current arch
 		a=$(IGNOREARCH=0 get_pkg_arch $p) || continue
 		echo $p
