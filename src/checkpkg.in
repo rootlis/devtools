@@ -97,7 +97,8 @@ for _pkgname in "${pkgname[@]}"; do
 	comparepkg=$_pkgname
 	pkgurl=
 	target_pkgver=$(get_full_version "$_pkgname")
-	if ! pkgfile=$(find_cached_package "$_pkgname" "$target_pkgver" "$CARCH"); then
+	_arch=$(IGNOREARCH=0 get_pkg_arch "$_pkgname") || continue
+	if ! pkgfile=$(find_cached_package "$_pkgname" "$target_pkgver" "$_arch"); then
 		die 'tarball not found for package: %s' "${_pkgname}-$target_pkgver"
 	fi
 
