@@ -168,12 +168,11 @@ for _arch in "${arch[@]}"; do
 	fi
 	for _pkgname in "${pkgname[@]}"; do
 		# Split package not relevant for current arch
-		if ! architecture=$(CARCH="$_arch" IGNOREARCH=0 get_pkg_arch "$_pkgname"); then
-			continue
-		fi
+		CARCH="$_arch" IGNOREARCH=0 get_pkg_arch "$_pkgname" >/dev/null \
+		|| continue
 		fullver=$(get_full_version "$_pkgname")
 
-		if pkgfile=$(find_cached_package "$_pkgname" "$fullver" "$architecture"); then
+		if pkgfile=$(find_cached_package "$_pkgname" "$fullver" "$_arch"); then
 			check_package_validity "$pkgfile"
 		fi
 	done
@@ -272,22 +271,19 @@ for _arch in "${arch[@]}"; do
 
 	for _pkgname in "${pkgname[@]}"; do
 		# Split package not relevant for current arch
-		if ! architecture=$(CARCH="$_arch" IGNOREARCH=0 get_pkg_arch "$_pkgname"); then
-			continue
-		fi
+		CARCH="$_arch" IGNOREARCH=0 get_pkg_arch "$_pkgname" >/dev/null \
+		|| continue
 		fullver=$(get_full_version "$_pkgname")
-		if ! pkgfile=$(find_cached_package "$_pkgname" "$fullver" "${architecture}"); then
-			warning "Skipping %s: failed to locate package file" "$_pkgname-$fullver-$architecture"
+		if ! pkgfile=$(find_cached_package "$_pkgname" "$fullver" "${_arch}"); then
+			warning "Skipping %s: failed to locate package file" "$_pkgname-$fullver-$_arch"
 			skip_arches+=("$_arch")
 			continue 2
 		fi
-		# Split package with `any` override is shared with each `_arch`
-		in_array "$pkgarch" "${uploads[@]}" || uploads+=("$pkgfile")
+		uploads+=("$pkgfile")
 	done
 
-	architecture=$(CARCH="$_arch" IGNOREARCH=0 get_pkg_arch "$pkgbase")
 	fullver=$(get_full_version "$pkgbase")
-	if ! pkgfile=$(find_cached_package "$pkgbase-debug" "$fullver" "$architecture"); then
+	if ! pkgfile=$(find_cached_package "$pkgbase-debug" "$fullver" "$_arch"); then
 		continue
 	fi
 	if ! is_debug_package "$pkgfile"; then
