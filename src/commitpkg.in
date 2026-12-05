@@ -168,11 +168,11 @@ for _arch in "${arch[@]}"; do
 	fi
 	for _pkgname in "${pkgname[@]}"; do
 		# Split package not relevant for current arch
-		CARCH="$_arch" IGNOREARCH=0 get_pkg_arch "$_pkgname" >/dev/null \
+		realarch=$(CARCH="$_arch" IGNOREARCH=0 get_pkg_arch "$_pkgname") \
 		|| continue
 		fullver=$(get_full_version "$_pkgname")
 
-		if pkgfile=$(find_cached_package "$_pkgname" "$fullver" "$_arch"); then
+		if pkgfile=$(find_cached_package "$_pkgname" "$fullver" "$realarch"); then
 			check_package_validity "$pkgfile"
 		fi
 	done
@@ -271,11 +271,11 @@ for _arch in "${arch[@]}"; do
 
 	for _pkgname in "${pkgname[@]}"; do
 		# Split package not relevant for current arch
-		CARCH="$_arch" IGNOREARCH=0 get_pkg_arch "$_pkgname" >/dev/null \
+		realarch=$(CARCH="$_arch" IGNOREARCH=0 get_pkg_arch "$_pkgname") \
 		|| continue
 		fullver=$(get_full_version "$_pkgname")
-		if ! pkgfile=$(find_cached_package "$_pkgname" "$fullver" "${_arch}"); then
-			warning "Skipping %s: failed to locate package file" "$_pkgname-$fullver-$_arch"
+		if ! pkgfile=$(find_cached_package "$_pkgname" "$fullver" "$realarch"); then
+			warning "Skipping %s: failed to locate package file" "$_pkgname-$fullver-$realarch"
 			skip_arches+=("$_arch")
 			continue 2
 		fi
