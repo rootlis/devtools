@@ -406,8 +406,15 @@ nspawn_build_args=(
 	read -r -d $'\n' pkgbase
 	mapfile -t pkgnames
 } < <(sudo -u "$makepkg_user" bash -c '
-		source PKGBUILD
-		printf "%s\n" "${pkgbase:-${pkgname}}" "${pkgname[@]}"
+	source PKGBUILD
+	MAKEPKG_LIBRARY=${MAKEPKG_LIBRARY:-/usr/share/makepkg}
+	source "$MAKEPKG_LIBRARY/util/pkgbuild.sh"
+	echo ${pkgbase:-$pkgname}
+	for p in "${pkgname[@]}"; do
+		# Check if pkgname is relevant for current arch
+		a=$(IGNOREARCH=0 get_pkg_arch $p) || continue
+		echo $p
+	done
 ')
 
 if arch-nspawn "$copydir" \
