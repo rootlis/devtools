@@ -32,9 +32,9 @@ COMMITPKG_LINKS = \
 	multilib-stagingpkg \
 	kde-unstablepkg \
 	gnome-unstablepkg \
-	pacbrewpkg \
-	pacbrew-testingpkg \
-	pacbrew-stagingpkg
+	notpacbrewpkg \
+	notpacbrew-testingpkg \
+	notpacbrew-stagingpkg
 
 ARCHBUILD_LINKS = \
 	core-testing-x86_64-build \
@@ -52,15 +52,15 @@ ARCHBUILD_LINKS = \
 	multilib-staging-build \
 	kde-unstable-x86_64-build \
 	gnome-unstable-x86_64-build \
-	pacbrew-x86_64-build \
-	pacbrew-x86_64_ps5-build \
-	pacbrew-x86_64_ps4-build \
-	pacbrew-testing-x86_64-build \
-	pacbrew-testing-x86_64_ps5-build \
-	pacbrew-testing-x86_64_ps4-build \
-	pacbrew-staging-x86_64-build \
-	pacbrew-staging-x86_64_ps5-build \
-	pacbrew-staging-x86_64_ps4-build
+	notpacbrew-x86_64-build \
+	notpacbrew-x86_64_ps5-build \
+	notpacbrew-x86_64_ps4-build \
+	notpacbrew-testing-x86_64-build \
+	notpacbrew-testing-x86_64_ps5-build \
+	notpacbrew-testing-x86_64_ps4-build \
+	notpacbrew-staging-x86_64-build \
+	notpacbrew-staging-x86_64_ps5-build \
+	notpacbrew-staging-x86_64_ps4-build
 
 COMPLETIONS = $(addprefix $(BUILDDIR)/,$(patsubst %.in,%,$(wildcard contrib/completion/*/*)))
 
@@ -188,7 +188,7 @@ tag:
 release: dist
 	git push --tags origin master
 	git cliff --version >/dev/null
-	GITLAB_HOST=gitlab.rootless.net glab release create v$(V) devtools-$(V).tar.gz* --milestone v$(V) --notes-file <(git cliff --strip=all --latest)
+	GITLAB_HOST=git.rootless.net glab release create v$(V) devtools-$(V).tar.gz* --milestone v$(V) --notes-file <(git cliff --strip=all --latest)
 
 dist:
 	git archive --format=tar --prefix=devtools-$(V)/ v$(V) | gzip > devtools-$(V).tar.gz

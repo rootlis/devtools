@@ -29,13 +29,13 @@ DEVTOOLS_VALID_TAGS=(
 	multilib-staging-x86_64
 	kde-unstable-x86_64 kde-unstable-any
 	gnome-unstable-x86_64 gnome-unstable-any
-	pacbrew-x86_64 pacbrew-any
-	pacbrew-staging-x86_64 pacbrew-staging-any
-	pacbrew-testing-x86_64 pacbrew-testing-any
-	pacbrew-x86_64_ps4 pacbrew-any
-	pacbrew-staging-x86_64_ps4 pacbrew-staging-any
-	pacbrew-testing-x86_64_ps4 pacbrew-testing-any
-	pacbrew-x86_64_ps5 pacbrew-any
-	pacbrew-staging-x86_64_ps5 pacbrew-staging-any
-	pacbrew-testing-x86_64_ps5 pacbrew-testing-any
+	notpacbrew-x86_64 notpacbrew-any
+	notpacbrew-staging-x86_64 notpacbrew-staging-any
+	notpacbrew-testing-x86_64 notpacbrew-testing-any
+	notpacbrew-x86_64_ps4 notpacbrew-any
+	notpacbrew-staging-x86_64_ps4 notpacbrew-staging-any
+	notpacbrew-testing-x86_64_ps4 notpacbrew-testing-any
+	notpacbrew-x86_64_ps5 notpacbrew-any
+	notpacbrew-staging-x86_64_ps5 notpacbrew-staging-any
+	notpacbrew-testing-x86_64_ps5 notpacbrew-testing-any
 )
