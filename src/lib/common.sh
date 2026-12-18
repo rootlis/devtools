@@ -27,9 +27,9 @@ export BUILDTOOLVER=@buildtoolver@
 
 # Set common properties
 export PACMAN_KEYRING_DIR=/etc/pacman.d/gnupg
-export GITLAB_HOST=git.rootless.net
+export GITLAB_HOST=github.com
 export GIT_REPO_SPEC_VERSION=2
-export GIT_PACKAGING_NAMESPACE=rootless/packaging/packages
+export GIT_PACKAGING_NAMESPACE=rootlis/pkgbuild-test
 export GIT_PACKAGING_NAMESPACE_ID=11323
 export GIT_PACKAGING_URL_SSH="git@${GITLAB_HOST}:${GIT_PACKAGING_NAMESPACE}"
 export GIT_PACKAGING_URL_HTTPS="https://${GITLAB_HOST}/${GIT_PACKAGING_NAMESPACE}"
